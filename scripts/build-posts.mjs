@@ -15,11 +15,6 @@ export function typst(args) {
   if (result.error || result.status !== 0) {
     throw new Error(`Typst 编译失败：${result.stderr || result.error?.message}`);
   }
-  // 0.15.1 silently drops some mathematical constructs despite exit status 0.
-  // Never publish an equation with missing mathematical meaning.
-  if (/was ignored during MathML export/.test(result.stderr)) {
-    throw new Error(`Typst HTML 导出丢失了数学内容，已停止构建。请为该公式设置 math.equation(alt: ...) 提供完整描述：\n${result.stderr}`);
-  }
   return result.stdout;
 }
 

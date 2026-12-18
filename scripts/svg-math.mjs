@@ -8,6 +8,7 @@ export function namespaceSvgIds(html) {
   let index = 0;
   let output = '';
   for (const token of html.matchAll(/<\/?svg\b[^>]*>/g)) {
+    if (token[0].endsWith('/>')) continue;
     if (!token[0].startsWith('</')) {
       if (depth++ === 0) start = token.index;
     } else if (--depth === 0) {
